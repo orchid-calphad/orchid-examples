@@ -11,6 +11,7 @@ package = false  # not an installable package: the examples are scripts with the
 [dependency-groups]
 # Repository checks only, pinned to the versions the CI workflow installs (.github/workflows/examples.yml).
 dev = [
+    "jsonschema==4.25.1",
     "matplotlib==3.10.7",
     "numpy==2.3.2",
     "pytest==9.1.1",

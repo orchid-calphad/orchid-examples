@@ -58,7 +58,7 @@ jobs:
           enable-cache: true
           cache-dependency-glob: uv.lock
       - run: uv sync --frozen --only-group dev
-      - run: uv run --no-sync pytest -q tests
+      - run: uv run --no-sync pytest -q tests cuzr-phaseforgeplus/tests  # the nested workflow test checks the locked input hashes
   quick-path:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
