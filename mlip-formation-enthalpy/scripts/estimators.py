@@ -108,3 +108,7 @@ def boot_ci_cluster(ps: list[dict], label: str) -> dict[str, list[float]]:
         for key in ("bias_median", "sigma_robust", "q68_abs", "q95_abs", "rmse"):
             acc[key].append(st[key])
     return {key: [round(quantile(v, 0.025), 3), round(quantile(v, 0.975), 3)] for key, v in sorted(acc.items())}
+
+
+# Backward-compatible names: the pre-restyle spellings keep working.
+N_BOOT = n_boot

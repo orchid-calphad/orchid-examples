@@ -31,7 +31,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).absolute().parent))
 import phase_identity as pid  # noqa: E402
 from release import example_root, file_sha256, rel, release_commit  # noqa: E402
-from score_metrics import cluster_ci, metric_block, seed, source_key  # noqa: E402
+from score_metrics import cluster_ci, metric_block, old_keywords, seed, source_key  # noqa: E402
 
 grid_dt = 10.0  # K, half-width of the boundary tolerance band in T
 grid_dx = 0.01  # mole fraction, half-width of the boundary tolerance band in x
@@ -162,6 +162,11 @@ def main() -> None:
             f"prec {w['precision']:.3f} F1 {w['f1']:.3f} exact {b['exact_assemblage_accuracy']:.3f}"
         )
     print(f"  -> {out}  (grid nodes {len(temps)}, empty boundary bands {empty})")
+
+
+# Backward-compatible names: the pre-restyle spellings keep working.
+DT, DX = grid_dt, grid_dx
+predict = old_keywords(T="temps", X="xs", A="assemblages")(predict)
 
 
 if __name__ == "__main__":

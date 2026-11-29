@@ -129,3 +129,7 @@ def sha256(p: str | Path) -> str:
         for b in iter(lambda: f.read(hash_chunk_bytes), b""):
             h.update(b)
     return h.hexdigest()
+
+
+# Backward-compatible names: the pre-restyle spellings keep working.
+DEFAULT_URL, SITE_URL = default_url, site_url

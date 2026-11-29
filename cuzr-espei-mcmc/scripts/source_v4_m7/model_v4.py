@@ -74,6 +74,10 @@ def write(path: str | Path, values: dict[str, float], label: str) -> None:
         path.write_text(txt, encoding="utf-8", newline="\n")
 
 
+# Backward-compatible names: the pre-restyle spellings keep working.
+HERE, ROOT, MODEL = here, root, model_kind
+
+
 if __name__ == "__main__":
     Path(f"{root}/tdb/v4").mkdir(parents=True, exist_ok=True)
     write(tdb_path, dict(zip(syms, start, strict=True)), "Starting model: SGTE values + L2 = 0 (v4 m7).")

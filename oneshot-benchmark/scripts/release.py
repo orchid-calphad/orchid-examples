@@ -41,3 +41,7 @@ def file_sha256(p: str | Path) -> str:
         str: Hexadecimal SHA-256 digest.
     """
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+# Backward-compatible names: the pre-restyle spellings keep working.
+RELEASE, ROOT = release_commit, str(example_root)

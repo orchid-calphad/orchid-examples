@@ -35,7 +35,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).absolute().parent))
 import phase_identity as pid  # noqa: E402
 from release import example_root, file_sha256, rel, release_commit  # noqa: E402
-from score_metrics import cluster_ci, metric_block, nboot, seed, source_key  # noqa: E402
+from score_metrics import cluster_ci, metric_block, nboot, old_keywords, seed, source_key  # noqa: E402
 
 warnings.filterwarnings("ignore")
 
@@ -499,6 +499,13 @@ def main() -> None:
     with Path(out).open("w", encoding="utf-8", newline="\n") as f:
         json.dump(res, f, indent=1, ensure_ascii=False)
     _print_summary(label, metrics, out, wall=wall, retries=model.retries, fails=fails)
+
+
+# Backward-compatible names: the pre-restyle spellings keep working.
+ROOT, SEED, NBOOT, sha = str(example_root), seed, nboot, file_sha256
+NP_MIN, PDENS, X_CLIP, COMPS, BOX_DT, BOX_DX, RETRY_DX = np_min, pdens, x_clip, comps, box_dt, box_dx, retry_dx
+Model.equilibrium_drop_one = old_keywords(T="temp")(Model.equilibrium_drop_one)
+Model.equilibrium = old_keywords(Ts="temps")(Model.equilibrium)
 
 
 if __name__ == "__main__":

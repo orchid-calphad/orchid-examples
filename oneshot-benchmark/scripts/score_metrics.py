@@ -5,6 +5,7 @@ Split out of score.py so that the equilibrium scoring and the grid scoring use t
 
 from __future__ import annotations
 
+import functools
 import re
 
 import numpy as np
@@ -12,6 +13,31 @@ from phase_metrics import phase_presence_metrics
 
 nboot = 2000  # bootstrap resamples of every interval
 seed = 0  # seed of the numpy generator that drives all bootstraps
+
+
+def old_keywords(**old_to_new: str):
+    """Decorator that lets a function still be called with the keyword names it had before the restyle.
+
+    Args:
+        **old_to_new (str): Old keyword name mapped to the current parameter name.
+
+    Returns:
+        The decorator; positional calls are unaffected.
+    """
+
+    def wrap(fn):
+        @functools.wraps(fn)
+        def call(*args, **kwargs):
+            for old, new in old_to_new.items():
+                if old in kwargs:
+                    if new in kwargs:
+                        raise TypeError(f"{fn.__name__}() got both {old!r} and {new!r}")
+                    kwargs[new] = kwargs.pop(old)
+            return fn(*args, **kwargs)
+
+        return call
+
+    return wrap
 
 
 def metric_block(truth: list[list[str]], pred: list[list[str]], rng: np.random.Generator) -> dict | None:

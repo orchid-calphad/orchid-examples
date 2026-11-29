@@ -116,3 +116,23 @@ def save(fig: plt.Figure, stem: str | Path, dpi: int = png_dpi) -> tuple[str, st
 
 
 apply()
+
+
+# Backward-compatible names: the pre-restyle spellings keep working.
+ACCENT, FONT, GREY_L, GREY_M, HMAX, INK, INK2, MM, W2, UNIT_KJA, SRC = (
+    accent,
+    font,
+    grey_l,
+    grey_m,
+    hmax,
+    ink,
+    ink2,
+    mm,
+    w2,
+    unit_kja,
+    src,
+)
+C_ASSESSED, C_EXP, C_LITDFT, C_MODEL, C_MP, C_OQMD = c_assessed, c_exp, c_litdft, c_model, c_mp, c_oqmd
+SRCL = src_label
+W1 = 89 * mm
+C_UNSPEC = "#999999"

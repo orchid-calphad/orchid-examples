@@ -263,7 +263,7 @@ def probe_x(spec):
     return spec
 
 
-def invariant_temperature(p, rx, t_guess, *, window=400.0, step=10.0, tol=0.25):
+def invariant_temperature(p, rx, t_guess, window=400.0, step=10.0, tol=0.25):  # noqa: PLR0917 - window, step, tol stay positional as before
     """Temperature of an invariant reaction, located as the flip of a probe phase near a guessed temperature.
 
     Args:
@@ -357,3 +357,40 @@ def validate(tdb, p, rx_temps):
             ok.append(sorted({str(q) for q in np.squeeze(eq.Phase.values) if q}))
         res.append((name, round(temperature, 1), ok))
     return res
+
+
+def _old_keywords(**old_to_new: str):
+    """Decorator that lets a function still be called with the keyword names it had before the restyle.
+
+    Args:
+        **old_to_new (str): Old keyword name mapped to the current parameter name.
+
+    Returns:
+        The decorator; positional calls are unaffected.
+    """
+
+    def wrap(fn):
+        @functools.wraps(fn)
+        def call(*args, **kwargs):
+            for old, new in old_to_new.items():
+                if old in kwargs:
+                    if new in kwargs:
+                        raise TypeError(f"{fn.__name__}() got both {old!r} and {new!r}")
+                    kwargs[new] = kwargs.pop(old)
+            return fn(*args, **kwargs)
+
+        return call
+
+    return wrap
+
+
+# Backward-compatible names: the pre-restyle spellings (constants, function names, keyword names) keep working.
+ROOT, TDB, R, XG, COMP, SOL, REACTIONS = root, sgte_tdb, gas_constant, xg_grid, line_compounds, solution_phases, reactions
+TMIN, TMAX = t_min, t_max
+Params.__init__ = _old_keywords(L="redlich_kister", G="compounds")(Params.__init__)
+phase_G = _old_keywords(T="temperature")(phase_g)  # noqa: N816
+invariant_T = _old_keywords(Tguess="t_guess")(invariant_temperature)  # noqa: N816
+hull = _old_keywords(T="temperature")(hull)
+stable_at = _old_keywords(T="temperature")(stable_at)
+phase_boundaries = _old_keywords(Ts="temps")(phase_boundaries)
+validate = _old_keywords(rxT="rx_temps")(validate)

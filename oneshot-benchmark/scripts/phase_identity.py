@@ -161,3 +161,7 @@ def bench_class(reg_id: str | None, mode: str = "physical") -> str | None:
     if mode == "strict":
         return reg_id
     return physical_class.get(reg_id, reg_id)
+
+
+# Backward-compatible names: the pre-restyle spellings keep working.
+REG_REL, ORDER_TOL, CLASS, MERGE = reg_rel, order_tol, physical_class, merge_rules

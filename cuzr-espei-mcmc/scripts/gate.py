@@ -117,5 +117,9 @@ def main() -> None:
             json.dump(out, fh, indent=1)
 
 
+# Backward-compatible names: the pre-restyle spellings keep working.
+COMPOUND_OF, NATOM, ROOT = compound_of, natom, root
+
+
 if __name__ == "__main__":
     main()

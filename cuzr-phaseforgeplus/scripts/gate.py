@@ -97,5 +97,9 @@ def main(out_dir) -> None:
     print("invariants within the gate: " + ", ".join(f"{k} {a}/{b}" for k, (a, b) in counts.items()) + "  (tuned: in-sample)")
 
 
+# Backward-compatible names: the pre-restyle spellings keep working.
+ROOT, TDBS = root, tdbs
+
+
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else root / "cached")

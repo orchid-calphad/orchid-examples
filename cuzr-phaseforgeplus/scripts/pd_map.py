@@ -110,3 +110,10 @@ def compound_ranges(p, temps):
         if st:
             out[ph] = (x, min(st), max(st))
     return out
+
+
+# Backward-compatible names: the pre-restyle spellings keep working.
+SOLN, XG = solution_phases, xg_grid
+rows_at = m._old_keywords(T="temperature")(rows_at)
+track = m._old_keywords(Ts="temps")(track)
+compound_ranges = m._old_keywords(Ts="temps")(compound_ranges)

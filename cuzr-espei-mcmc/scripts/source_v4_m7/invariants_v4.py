@@ -37,3 +37,7 @@ def phase_gibbs(temp: float, p: np.ndarray) -> dict:
 
 
 iv.phase_G = phase_gibbs
+
+
+# Backward-compatible names: the pre-restyle spellings keep working.
+phase_G = phase_gibbs  # noqa: N816

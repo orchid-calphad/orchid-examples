@@ -84,3 +84,16 @@ def dense_grid() -> Path:
 
 
 pfp_src = Path(os.environ["PHASEFORGEPLUS_SRC"]) if os.environ.get("PHASEFORGEPLUS_SRC") else None
+
+
+# Backward-compatible names: the pre-restyle spellings keep working.
+ROOT, SGTE_TDB, DENSE_REL, DENSE_RELEASE, DENSE_SHA256, EXAMPLE, PFP_SRC, RELEASE = (
+    root,
+    sgte_tdb,
+    dense_rel,
+    dense_release,
+    dense_sha256,
+    example,
+    pfp_src,
+    release,
+)

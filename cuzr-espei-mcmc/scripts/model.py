@@ -91,6 +91,16 @@ class Params:
         self.liquid = liquid
         self.compound = compound
 
+    @property
+    def L(self) -> dict:  # noqa: N802
+        """Old name of ``liquid``."""
+        return self.liquid
+
+    @property
+    def G(self) -> dict:  # noqa: N802
+        """Old name of ``compound``."""
+        return self.compound
+
     @classmethod
     def from_tdb_symbols(cls, symbols: list[dict]) -> Params:
         """Build a parameter set from a symbol list (not implemented; kept for the API of the source model).
@@ -267,11 +277,10 @@ def probe_x(spec: str | float) -> float:
     return spec
 
 
-def invariant_temperature(
+def invariant_temperature(  # noqa: PLR0917 - window, step, tol stay positional as before
     p: Params,
     rx: tuple,
     tguess: float,
-    *,
     window: float = 400.0,
     step: float = 10.0,
     tol: float = 0.25,
@@ -367,3 +376,40 @@ def validate(tdb_path: str | Path, p: Params, rx_temps: dict) -> list[tuple]:
             ok.append(sorted({str(q) for q in np.squeeze(eq.Phase.values) if q}))
         res.append((name, round(temp, 1), ok))
     return res
+
+
+def _old_keywords(**old_to_new: str):
+    """Decorator that lets a function still be called with the keyword names it had before the restyle.
+
+    Args:
+        **old_to_new (str): Old keyword name mapped to the current parameter name.
+
+    Returns:
+        The decorator; positional calls are unaffected.
+    """
+
+    def wrap(fn):
+        @functools.wraps(fn)
+        def call(*args, **kwargs):
+            for old, new in old_to_new.items():
+                if old in kwargs:
+                    if new in kwargs:
+                        raise TypeError(f"{fn.__name__}() got both {old!r} and {new!r}")
+                    kwargs[new] = kwargs.pop(old)
+            return fn(*args, **kwargs)
+
+        return call
+
+    return wrap
+
+
+# Backward-compatible names: the pre-restyle spellings (constants, function names, keyword names) keep working.
+ROOT, TDB, R, XG, COMP, SOL, REACTIONS = root, sgte_tdb, gas_constant, xgrid, stoichiometry, solution_phases, reactions
+TMIN, TMAX = tmin, tmax
+Params.__init__ = _old_keywords(L="liquid", G="compound")(Params.__init__)
+phase_G = _old_keywords(T="temp")(phase_gibbs)  # noqa: N816
+invariant_T = _old_keywords(Tguess="tguess")(invariant_temperature)  # noqa: N816
+hull = _old_keywords(T="temp")(hull)
+stable_at = _old_keywords(T="temp")(stable_at)
+phase_boundaries = _old_keywords(Ts="temps")(phase_boundaries)
+validate = _old_keywords(tdb="tdb_path", rxT="rx_temps")(validate)
